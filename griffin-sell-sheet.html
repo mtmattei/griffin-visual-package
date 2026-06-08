@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Griffin Heat Shields — Sell Sheet | MP Cutting Tools</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+
+<style>
+/* ===========================================
+   Griffin Heat Shields — one-page sell sheet
+   Letter portrait (8.5 x 11). Screen + print.
+   Email as a PDF, or print one page.
+   Brand tokens mirror mptools.ca exactly.
+   =========================================== */
+:root {
+    --bg-primary:   #0f0e0d;
+    --bg-secondary: #17160f;
+    --bg-card:      #1d1c18;
+    --text-primary:   #e8e6e1;
+    --text-secondary: #9a9890;
+    --text-muted:     #8a8980;
+    --accent:        #d4943a;
+    --accent-dark:   #b07a2e;
+    --accent-light:  #e8b36a;
+    --border:        #2a2922;
+    --border-light:  #33322a;
+    --heading: 'Space Grotesk', system-ui, sans-serif;
+    --body: 'Inter', system-ui, sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: var(--body);
+    background: #0a0908;
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    display: flex; justify-content: center;
+    padding: 24px 12px;
+    min-height: 100vh;
+}
+
+/* The page: fixed Letter aspect (8.5:11). Scales to fit screen. */
+.sheet {
+    width: 8.5in;
+    height: 11in;
+    background:
+        radial-gradient(ellipse 90% 50% at 80% 0%, rgba(212,148,58,0.10), transparent 55%),
+        var(--bg-primary);
+    color: var(--text-primary);
+    display: flex; flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 24px 70px rgba(0,0,0,0.6);
+    border: 1px solid var(--border);
+}
+
+/* Hazard stripe at very top */
+.stripe {
+    height: 8px;
+    background: repeating-linear-gradient(45deg, var(--accent) 0 11px, var(--bg-primary) 11px 22px);
+    flex-shrink: 0;
+}
+
+.pad { padding: 0.42in 0.5in; }
+
+/* ---------- Header ---------- */
+.head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.head-brand { display: flex; align-items: center; gap: 12px; }
+.head-brand img { width: 42px; height: 42px; border-radius: 6px; }
+.head-brand .bn { font-family: var(--heading); font-weight: 600; font-size: 15px; letter-spacing: 0.04em; }
+.head-brand .bn span { display: block; font-size: 10px; color: var(--text-muted); letter-spacing: 0.16em; text-transform: uppercase; }
+.head-badge { font-family: var(--heading); font-size: 10px; font-weight: 600; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent); padding: 5px 11px; border-radius: 20px; }
+
+/* ---------- Hero ---------- */
+.hero { display: grid; grid-template-columns: 1fr 1.5fr; gap: 22px; align-items: center; margin-top: 14px; }
+.hero-visual {
+    aspect-ratio: 1/1; width: 100%;
+    background: radial-gradient(circle at 50% 40%, #23221d, var(--bg-card));
+    border: 1px solid var(--border); border-radius: 14px;
+    display: flex; align-items: center; justify-content: center; padding: 14%;
+}
+.hero-visual svg { width: 100%; height: 100%; }
+.eyebrow { font-family: var(--heading); font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.eyebrow::before { content:""; width: 26px; height: 2px; background: var(--accent); }
+.hero h1 { font-family: var(--heading); font-weight: 700; font-size: 30px; line-height: 1.04;
+    letter-spacing: -0.01em; margin: 8px 0; }
+.hero h1 em { color: var(--accent); font-style: normal; }
+.hero p { font-size: 12.5px; color: var(--text-secondary); line-height: 1.5; max-width: 42ch; }
+.hero .proc { margin-top: 10px; font-size: 11px; color: var(--text-primary); }
+.hero .proc b { color: var(--accent); }
+
+/* ---------- Value props ---------- */
+.props { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-top: 18px; }
+.prop { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 11px 11px 12px; }
+.prop .ic { width: 26px; height: 26px; border-radius: 7px; background: rgba(212,148,58,0.14);
+    display: flex; align-items: center; justify-content: center; color: var(--accent); margin-bottom: 7px; }
+.prop h3 { font-family: var(--heading); font-size: 12px; font-weight: 600; line-height: 1.15; margin-bottom: 3px; }
+.prop p { font-size: 9.5px; color: var(--text-muted); line-height: 1.35; }
+
+/* ---------- Specs strip ---------- */
+.specs { margin-top: 16px; }
+.section-label { font-family: var(--heading); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--text-muted); font-weight: 600; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+.section-label::after { content:""; flex:1; height:1px; background: var(--border); }
+.section-label b { color: var(--accent); }
+.spec-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.spec { background: var(--bg-secondary); border: 1px solid var(--border); border-radius: 8px; padding: 9px 10px; }
+.spec .l { font-size: 8.5px; color: var(--text-muted); letter-spacing: 0.06em; text-transform: uppercase; }
+.spec .v { font-family: var(--heading); font-weight: 600; font-size: 13px; margin-top: 2px; }
+
+/* ---------- Range table ---------- */
+.range { margin-top: 16px; }
+.range table { width: 100%; border-collapse: collapse; }
+.range th { text-align: left; font-family: var(--heading); font-size: 8.5px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--text-muted); font-weight: 600; padding: 5px 8px; border-bottom: 1.5px solid var(--border-light); }
+.range td { font-size: 10.5px; padding: 5.5px 8px; border-bottom: 1px solid var(--border); color: var(--text-secondary); }
+.range .nm { color: var(--text-primary); font-weight: 500; }
+.range .sku { font-family: var(--heading); color: var(--accent); font-weight: 600; }
+.range tr.lead td { background: rgba(212,148,58,0.08); }
+.range tr.lead .nm::after { content:" ◆ stocked in Montreal"; color: var(--accent); font-size: 0.82em; font-weight: 600; }
+
+/* ---------- Packaging tiers ---------- */
+.tiers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; margin-top: 16px; }
+.tier { border: 1px solid var(--border); border-radius: 9px; padding: 9px; text-align: center; background: var(--bg-card); }
+.tier.hot { border-color: var(--accent); background: linear-gradient(165deg, rgba(212,148,58,0.1), var(--bg-card)); }
+.tier .q { font-family: var(--heading); font-weight: 700; font-size: 22px; color: var(--accent); line-height: 1; }
+.tier .n { font-size: 10px; color: var(--text-primary); margin-top: 4px; font-weight: 500; }
+.tier .d { font-size: 8.5px; color: var(--text-muted); margin-top: 2px; }
+
+/* ---------- Footer / CTA ---------- */
+.foot { margin-top: auto; }
+.cta { background: linear-gradient(120deg, rgba(212,148,58,0.14), var(--bg-secondary));
+    border-top: 1px solid var(--border-light); padding: 16px 0.5in 18px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.cta-l h2 { font-family: var(--heading); font-size: 17px; font-weight: 700; line-height: 1.1; }
+.cta-l h2 em { color: var(--accent); font-style: normal; }
+.cta-l p { font-size: 10.5px; color: var(--text-secondary); margin-top: 3px; }
+.cta-contacts { display: flex; gap: 22px; text-align: right; }
+.cta-contacts .ci .l { font-size: 8px; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; }
+.cta-contacts .ci .v { font-family: var(--heading); font-weight: 600; font-size: 13px; margin-top: 2px; white-space: nowrap; }
+.cta-contacts .ci .v a { color: var(--text-primary); text-decoration: none; }
+
+/* Tiny print/usage hint shown on screen only */
+.screen-hint { position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%);
+    font-family: var(--body); font-size: 11px; color: #6f6e66; background: rgba(15,14,13,0.85);
+    border: 1px solid var(--border); padding: 6px 14px; border-radius: 20px; z-index: 99; }
+.screen-hint b { color: var(--accent); }
+
+/* ===========================================
+   PRINT — one Letter page, keep dark brand ink
+   =========================================== */
+@page { size: Letter portrait; margin: 0; }
+@media print {
+    body { padding: 0; background: #fff; }
+    .sheet { box-shadow: none; border: none; width: 8.5in; height: 11in; }
+    .screen-hint { display: none; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* Scale page down on small screens so it always fits width */
+@media (max-width: 850px) {
+    .sheet { transform: scale(calc(100vw / 8.7in)); transform-origin: top center; }
+}
+</style>
+</head>
+<body>
+
+<div class="sheet">
+    <div class="stripe"></div>
+    <div class="pad" style="display:flex; flex-direction:column; flex:1;">
+
+        <!-- Header -->
+        <div class="head">
+            <div class="head-brand">
+                <img src="assets/mp-logo.png" alt="MP Cutting Tools logo">
+                <div class="bn">MP Cutting Tools<span>Montreal Distributor</span></div>
+            </div>
+            <div class="head-badge">New · Welding Hand Protection</div>
+        </div>
+
+        <!-- Hero -->
+        <div class="hero">
+            <div class="hero-visual" aria-hidden="true">
+                <svg viewBox="0 0 300 320" xmlns="http://www.w3.org/2000/svg" focusable="false">
+                    <rect x="115" y="20" width="70" height="50" rx="6" fill="var(--accent-dark)" stroke="#5a3a14" stroke-width="2"/>
+                    <rect x="50" y="60" width="200" height="240" rx="14" fill="var(--accent)" stroke="var(--accent-dark)" stroke-width="3"/>
+                    <line x1="150" y1="70" x2="150" y2="290" stroke="var(--accent-dark)" stroke-width="2" stroke-dasharray="6 6" opacity="0.7"/>
+                    <circle cx="150" cy="180" r="10" fill="#f5e3c3" stroke="var(--accent-dark)" stroke-width="2"/>
+                    <rect x="60" y="70" width="180" height="220" rx="10" fill="none" stroke="#f5e3c3" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.55"/>
+                </svg>
+            </div>
+            <div>
+                <div class="eyebrow">Griffin Super Hand Cooler · 1000A</div>
+                <h1>Protect the hand.<br>Save the <em>glove.</em></h1>
+                <p>A lightweight, reversible backhand pad that takes the radiant-heat hit instead of the leather &mdash; so the same glove lasts 2&ndash;3&times; longer. Built to the 1995 patent: woven fiberglass, aluminized mylar, K90 Kevlar stitching, zero asbestos.</p>
+                <div class="proc"><b>Fits every process &mdash;</b> MIG · TIG · Stick · Flux core · Plasma · Torch</div>
+            </div>
+        </div>
+
+        <!-- Value props -->
+        <div class="props">
+            <div class="prop">
+                <div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C12 2 5 8 5 14a7 7 0 0 0 14 0c0-2-1-4-2-5"/></svg></div>
+                <h3>Glove life 2&ndash;3&times;</h3>
+                <p>The pad takes the heat, not the leather.</p>
+            </div>
+            <div class="prop">
+                <div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 10l7-7 7 7"/></svg></div>
+                <h3>Blocks radiant heat</h3>
+                <p>Shields the back of the hand and wrist.</p>
+            </div>
+            <div class="prop">
+                <div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg></div>
+                <h3>Fully reversible</h3>
+                <p>Flip it over, double the pad's life.</p>
+            </div>
+            <div class="prop">
+                <div class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 7l-9 9-2 5 5-2 9-9 4 4"/></svg></div>
+                <h3>One pad, all jobs</h3>
+                <p>MIG, TIG, stick, flux, plasma, torch.</p>
+            </div>
+        </div>
+
+        <!-- Specs -->
+        <div class="specs">
+            <div class="section-label">Specs — <b>SKU 1000A</b></div>
+            <div class="spec-grid">
+                <div class="spec"><div class="l">Size</div><div class="v">6&Prime; × 7&Prime;</div></div>
+                <div class="spec"><div class="l">Heat rating</div><div class="v">1200°F cont.</div></div>
+                <div class="spec"><div class="l">Insulation</div><div class="v">½&Prime; glass mat</div></div>
+                <div class="spec"><div class="l">Safety</div><div class="v">Asbestos-free</div></div>
+            </div>
+        </div>
+
+        <!-- Range -->
+        <div class="range">
+            <div class="section-label">The full Griffin range — <b>we source any SKU</b></div>
+            <table>
+                <thead><tr><th>Product</th><th>SKU</th><th>Size</th><th>Heat</th></tr></thead>
+                <tbody>
+                    <tr class="lead"><td class="nm">Super Hand Cooler</td><td class="sku">1000A</td><td>6&Prime; × 7&Prime;</td><td>1200°F</td></tr>
+                    <tr><td class="nm">Super Hand Cooler — HD</td><td class="sku">1000AHD</td><td>7&Prime; × 6&Prime;</td><td>1800°F int.</td></tr>
+                    <tr><td class="nm">Super Arm Cooler</td><td class="sku">2000A</td><td>13½&Prime; × 6&Prime;</td><td>1200°F</td></tr>
+                    <tr><td class="nm">Super Arm Cooler — HD</td><td class="sku">2000AHD</td><td>13½&Prime; × 6&Prime;</td><td>1800°F int.</td></tr>
+                    <tr><td class="nm">Cool Blanket</td><td class="sku">3000A</td><td>35&Prime; × 32&Prime;</td><td>1200°F</td></tr>
+                    <tr><td class="nm">Griffin TIG Finger Shield</td><td class="sku">4000A</td><td>6&Prime;L × 4&Prime;W</td><td>1200°F</td></tr>
+                    <tr><td class="nm">Welder's Kneeling Mat</td><td class="sku">5000A</td><td>24&Prime; × 24&Prime; × 4&Prime;</td><td>1200°F</td></tr>
+                    <tr><td class="nm">AMI-GUARD Fire Quilt</td><td class="sku">6000A</td><td>4×4 or 4×8 ft</td><td>FM approved</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Packaging tiers -->
+        <div class="tiers">
+            <div class="tier"><div class="q">1</div><div class="n">Single unit</div><div class="d">Try / replace</div></div>
+            <div class="tier"><div class="q">3</div><div class="n">3-pack</div><div class="d">Crew / small shop</div></div>
+            <div class="tier"><div class="q">10</div><div class="n">Shop bundle</div><div class="d">Stock the bench</div></div>
+            <div class="tier hot"><div class="q">12</div><div class="n">Counter display</div><div class="d">Dealer starter pack</div></div>
+        </div>
+    </div>
+
+    <!-- CTA footer -->
+    <div class="foot">
+        <div class="cta">
+            <div class="cta-l">
+                <h2>Carry Griffin in your <em>store.</em></h2>
+                <p>Dealer pricing on request. CAD pricing, lead time &amp; bulk tiers confirmed within 24h.</p>
+            </div>
+            <div class="cta-contacts">
+                <div class="ci"><div class="l">Call</div><div class="v"><a href="tel:+15143667000">(514) 366-7000</a></div></div>
+                <div class="ci"><div class="l">Email</div><div class="v"><a href="mailto:alex@mpcuttingtools.ca">alex@mpcuttingtools.ca</a></div></div>
+                <div class="ci"><div class="l">Web</div><div class="v"><a href="https://mptools.ca/products/griffin-heat-shields">mptools.ca</a></div></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="screen-hint">Print or “Save as PDF” → <b>Letter portrait, margins: None, Background graphics: ON</b></div>
+
+</body>
+</html>

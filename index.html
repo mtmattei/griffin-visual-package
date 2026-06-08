@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Griffin Heat Shields — Visual Package | MP Cutting Tools</title>
+<meta name="description" content="Griffin Heat Shields launch visual package by MP Cutting Tools, Montreal — dealer pitch deck, product sell sheet, and launch banners.">
+
+<!-- Open Graph for clean link previews when shared -->
+<meta property="og:title" content="Griffin Heat Shields — Visual Package">
+<meta property="og:description" content="Dealer pitch deck, one-page sell sheet, and launch banners. Stocked in Montreal, priced in CAD.">
+<meta property="og:type" content="website">
+
+<link rel="icon" href="assets/mp-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+
+<style>
+/* ===========================================
+   Visual-package hub — front door / share page
+   Brand tokens mirror mptools.ca exactly.
+   =========================================== */
+:root {
+    --bg-primary:   #0f0e0d;
+    --bg-secondary: #17160f;
+    --bg-card:      #1d1c18;
+    --bg-card-hover:#23221d;
+    --text-primary:   #e8e6e1;
+    --text-secondary: #9a9890;
+    --text-muted:     #8a8980;
+    --accent:        #d4943a;
+    --accent-dark:   #b07a2e;
+    --accent-light:  #e8b36a;
+    --border:        #2a2922;
+    --border-light:  #33322a;
+    --heading: 'Space Grotesk', system-ui, sans-serif;
+    --body: 'Inter', system-ui, sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    font-family: var(--body);
+    background:
+        radial-gradient(ellipse 90% 55% at 75% -5%, rgba(212,148,58,0.13), transparent 60%),
+        var(--bg-primary);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+}
+a { color: inherit; }
+.stripe { height: 7px; background: repeating-linear-gradient(45deg, var(--accent) 0 12px, var(--bg-primary) 12px 24px); }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: clamp(1.5rem, 5vw, 4rem) clamp(1.2rem, 5vw, 2.5rem) 4rem; }
+
+/* Header */
+.top { display: flex; align-items: center; gap: 14px; }
+.top img { width: 46px; height: 46px; border-radius: 7px; }
+.top .bn { font-family: var(--heading); font-weight: 600; font-size: 16px; letter-spacing: 0.04em; line-height: 1.15; }
+.top .bn span { display: block; font-size: 10px; color: var(--text-muted); letter-spacing: 0.16em; text-transform: uppercase; }
+
+/* Hero */
+.eyebrow { font-family: var(--heading); font-size: 12px; font-weight: 600; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--accent); display: inline-flex; align-items: center; gap: 10px; margin-top: clamp(2rem,6vw,3.5rem); }
+.eyebrow::before { content:""; width: 30px; height: 2px; background: var(--accent); }
+h1 { font-family: var(--heading); font-weight: 700; font-size: clamp(2rem, 6vw, 3.6rem); line-height: 1.04;
+    letter-spacing: -0.015em; margin: 16px 0; max-width: 18ch; }
+h1 em { color: var(--accent); font-style: normal; }
+.lede { font-size: clamp(1rem, 2vw, 1.25rem); color: var(--text-secondary); line-height: 1.55; max-width: 56ch; }
+
+/* Card grid */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: clamp(1rem, 2.5vw, 1.6rem); margin-top: clamp(2rem, 6vw, 3.5rem); }
+.card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+    padding: clamp(1.4rem, 3vw, 2rem); display: flex; flex-direction: column;
+    transition: border-color 0.2s, transform 0.2s, background 0.2s;
+    text-decoration: none; position: relative; overflow: hidden;
+}
+.card:hover { border-color: var(--accent); transform: translateY(-4px); background: var(--bg-card-hover); }
+.card .num { font-family: var(--heading); font-weight: 700; font-size: 13px; color: var(--accent); letter-spacing: 0.1em; }
+.card .thumb {
+    aspect-ratio: 16/10; border-radius: 10px; margin: 14px 0 18px; border: 1px solid var(--border);
+    background: var(--bg-secondary); position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+}
+.card h2 { font-family: var(--heading); font-weight: 600; font-size: clamp(1.15rem, 2.4vw, 1.5rem); }
+.card p { font-size: 14px; color: var(--text-secondary); line-height: 1.5; margin-top: 8px; flex: 1; }
+.card .go { margin-top: 16px; font-family: var(--heading); font-weight: 600; font-size: 14px; color: var(--accent);
+    display: inline-flex; align-items: center; gap: 7px; }
+.card:hover .go { gap: 12px; }
+.tagrow { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+.tag { font-size: 11px; font-family: var(--heading); letter-spacing: 0.04em; color: var(--text-muted);
+    border: 1px solid var(--border-light); border-radius: 20px; padding: 3px 10px; }
+
+/* Mini thumbnail compositions (CSS, no external image needed) */
+.thumb .mini-stripe { position: absolute; top: 0; left: 0; right: 0; height: 5px;
+    background: repeating-linear-gradient(45deg, var(--accent) 0 8px, var(--bg-secondary) 8px 16px); }
+.thumb .mini-pad { width: 34%; aspect-ratio: 5/6; background: var(--accent); border-radius: 6px;
+    border: 2px solid var(--accent-dark); position: relative; }
+.thumb .mini-pad::after { content:""; position: absolute; inset: 14% 46% 14% 46%;
+    border-left: 1.5px dashed var(--accent-dark); }
+.thumb .mini-h { position: absolute; left: 12px; bottom: 12px; font-family: var(--heading); font-weight: 700;
+    color: var(--text-primary); font-size: clamp(13px, 2.4vw, 18px); line-height: 1.05; }
+.thumb .mini-h em { color: var(--accent); font-style: normal; }
+.thumb.sheet-thumb { background: #14130f; flex-direction: column; gap: 4px; padding: 14px; align-items: stretch; }
+.thumb.sheet-thumb .ln { height: 6px; border-radius: 3px; background: var(--border-light); }
+.thumb.sheet-thumb .ln.t { width: 55%; background: var(--accent); height: 9px; }
+.thumb.sheet-thumb .ln.s { width: 80%; }
+.thumb.sheet-thumb .row { display: flex; gap: 5px; margin-top: auto; }
+.thumb.sheet-thumb .row > i { flex: 1; height: 22px; border-radius: 4px; background: var(--bg-card); border: 1px solid var(--border); }
+.thumb.banner-thumb { flex-direction: column; gap: 6px; padding: 0; }
+.thumb.banner-thumb .b { width: 90%; border-radius: 5px; background: var(--bg-card); border: 1px solid var(--border);
+    position: relative; }
+.thumb.banner-thumb .b1 { height: 30%; }
+.thumb.banner-thumb .b2 { height: 22%; width: 60%; }
+.thumb.banner-thumb .b3 { height: 18%; width: 75%; }
+.thumb.banner-thumb .b::before { content:""; position: absolute; left: 8px; top: 50%; transform: translateY(-50%);
+    width: 30%; height: 30%; background: var(--accent); border-radius: 2px; }
+
+/* Specs strip */
+.specstrip { display: flex; flex-wrap: wrap; gap: clamp(1rem,4vw,2.5rem); margin-top: clamp(2rem,6vw,3.5rem);
+    padding-top: clamp(1.5rem,4vw,2.5rem); border-top: 1px solid var(--border); }
+.specstrip .s .k { font-family: var(--heading); font-weight: 700; font-size: clamp(1.4rem,3.5vw,2.2rem); color: var(--accent); line-height: 1; }
+.specstrip .s .l { font-size: 12.5px; color: var(--text-secondary); margin-top: 6px; max-width: 22ch; }
+
+/* Footer / contact */
+.foot { margin-top: clamp(2.5rem,7vw,4rem); padding-top: clamp(1.5rem,4vw,2rem); border-top: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; gap: 18px 40px; align-items: flex-end; justify-content: space-between; }
+.foot .ci .l { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+.foot .ci .v { font-family: var(--heading); font-weight: 600; font-size: 17px; margin-top: 3px; }
+.foot .ci .v a { text-decoration: none; }
+.foot .ci .v a:hover { color: var(--accent); }
+.foot .contacts { display: flex; gap: 32px; flex-wrap: wrap; }
+.note { font-size: 12px; color: var(--text-muted); margin-top: 28px; line-height: 1.6; }
+.btn { display: inline-flex; align-items: center; gap: 8px; font-family: var(--heading); font-weight: 600; font-size: 15px;
+    background: var(--accent); color: #1a1206; padding: 12px 22px; border-radius: 9px; text-decoration: none; transition: transform .2s, background .2s; }
+.btn:hover { transform: translateY(-2px); background: var(--accent-light); }
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<div class="wrap">
+
+    <div class="top">
+        <img src="assets/mp-logo.png" alt="MP Cutting Tools logo">
+        <div class="bn">MP Cutting Tools<span>Montreal Distributor</span></div>
+    </div>
+
+    <div class="eyebrow">Go-to-market visual package</div>
+    <h1>Griffin Heat Shields, <em>now in Montreal</em>.</h1>
+    <p class="lede">Everything to launch and sell the Griffin Super Hand Cooler — a patented reversible backhand welding pad that makes gloves last 2–3× longer. Pick a deliverable below.</p>
+
+    <!-- Deliverable cards -->
+    <div class="grid">
+
+        <a class="card" href="griffin-dealer-deck.html">
+            <span class="num">01 · DECK</span>
+            <div class="thumb">
+                <div class="mini-stripe"></div>
+                <div class="mini-h">Griffin Heat<br>Shields, now in<br><em>Montreal.</em></div>
+            </div>
+            <h2>Dealer pitch deck</h2>
+            <p>10 slides for pitching dealers and distributors — problem, product, the glove-life economics, full range, packaging tiers, and the ask.</p>
+            <div class="tagrow"><span class="tag">Present</span><span class="tag">10 slides</span><span class="tag">→ PDF</span></div>
+            <span class="go">Open the deck →</span>
+        </a>
+
+        <a class="card" href="griffin-sell-sheet.html">
+            <span class="num">02 · SELL SHEET</span>
+            <div class="thumb sheet-thumb">
+                <div class="mini-stripe"></div>
+                <div class="ln t"></div>
+                <div class="ln s"></div>
+                <div class="ln" style="width:65%"></div>
+                <div class="row"><i></i><i></i><i></i><i></i></div>
+            </div>
+            <h2>Product sell sheet</h2>
+            <p>One-page Letter sheet: hero, value props, 1000A specs, the full 7-SKU range, and packaging tiers. Print or email as a PDF.</p>
+            <div class="tagrow"><span class="tag">1 page</span><span class="tag">Print-ready</span><span class="tag">Email</span></div>
+            <span class="go">Open the sheet →</span>
+        </a>
+
+        <a class="card" href="griffin-launch-visuals.html">
+            <span class="num">03 · VISUALS</span>
+            <div class="thumb banner-thumb">
+                <div class="mini-stripe"></div>
+                <div class="b b1"></div>
+                <div class="b b2"></div>
+                <div class="b b3"></div>
+            </div>
+            <h2>Launch banners</h2>
+            <p>Hero artboards at real export sizes — web hero, Open Graph card, Instagram square, story/reel, and email header. Screenshot to PNG.</p>
+            <div class="tagrow"><span class="tag">Web</span><span class="tag">Social</span><span class="tag">Email</span></div>
+            <span class="go">Open the visuals →</span>
+        </a>
+
+    </div>
+
+    <!-- At-a-glance product proof -->
+    <div class="specstrip">
+        <div class="s"><div class="k">2–3×</div><div class="l">longer glove life once the pad takes the radiant-heat hit</div></div>
+        <div class="s"><div class="k">1200°F</div><div class="l">continuous heat rating (1000A); 1800°F internal on the HD</div></div>
+        <div class="s"><div class="k">6 ÷ 1</div><div class="l">processes covered by one pad: MIG, TIG, stick, flux, plasma, torch</div></div>
+        <div class="s"><div class="k">1995</div><div class="l">patented build — fiberglass, mylar, K90 Kevlar, asbestos-free</div></div>
+    </div>
+
+    <!-- Contact -->
+    <div class="foot">
+        <div class="contacts">
+            <div class="ci"><div class="l">Call</div><div class="v"><a href="tel:+15143667000">(514) 366-7000</a></div></div>
+            <div class="ci"><div class="l">Email</div><div class="v"><a href="mailto:alex@mpcuttingtools.ca">alex@mpcuttingtools.ca</a></div></div>
+            <div class="ci"><div class="l">Web</div><div class="v"><a href="https://mptools.ca/products/griffin-heat-shields">mptools.ca</a></div></div>
+        </div>
+        <a class="btn" href="https://mptools.ca/dealers">Request Dealer Pricing →</a>
+    </div>
+
+    <p class="note">Brand-accurate to mptools.ca. Copy and specs sourced from the live product page — no invented claims. Self-contained HTML, no dependencies.</p>
+
+</div>
+</body>
+</html>

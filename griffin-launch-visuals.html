@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Griffin Heat Shields — Launch Visuals | MP Cutting Tools</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+
+<style>
+/* ===========================================
+   Griffin Heat Shields — launch visual kit
+   Each .artboard is a REAL export size. Screenshot
+   one at 1:1 (or use a clip export) to get the PNG.
+   Brand tokens mirror mptools.ca exactly.
+   =========================================== */
+:root {
+    --bg-primary:   #0f0e0d;
+    --bg-secondary: #17160f;
+    --bg-card:      #1d1c18;
+    --text-primary:   #e8e6e1;
+    --text-secondary: #9a9890;
+    --text-muted:     #8a8980;
+    --accent:        #d4943a;
+    --accent-dark:   #b07a2e;
+    --accent-light:  #e8b36a;
+    --border:        #2a2922;
+    --heading: 'Space Grotesk', system-ui, sans-serif;
+    --body: 'Inter', system-ui, sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: var(--body); background: #070706; color: var(--text-primary);
+    padding: 40px 20px 80px; -webkit-font-smoothing: antialiased; }
+
+.page-head { max-width: 1200px; margin: 0 auto 36px; }
+.page-head h1 { font-family: var(--heading); font-weight: 700; font-size: 26px; }
+.page-head h1 em { color: var(--accent); font-style: normal; }
+.page-head p { color: var(--text-secondary); font-size: 14px; margin-top: 8px; max-width: 70ch; line-height: 1.5; }
+.page-head code { background: var(--bg-card); border: 1px solid var(--border); padding: 1px 7px; border-radius: 5px;
+    color: var(--accent-light); font-size: 12.5px; }
+
+.board-wrap { max-width: 1200px; margin: 0 auto; }
+.board-label { font-family: var(--heading); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--text-muted); margin: 40px 0 12px; display: flex; align-items: center; gap: 10px; }
+.board-label b { color: var(--accent); }
+.board-label::after { content:""; flex:1; height:1px; background: var(--border); }
+
+/* Scroll container so wide boards don't break layout */
+.scroller { overflow-x: auto; padding-bottom: 8px; }
+
+/* ---------- shared artboard skin ---------- */
+.artboard {
+    position: relative; overflow: hidden; flex-shrink: 0;
+    background:
+        radial-gradient(ellipse 80% 70% at 78% 12%, rgba(212,148,58,0.16), transparent 58%),
+        var(--bg-primary);
+    color: var(--text-primary);
+    border: 1px solid #000;
+}
+.ab-stripe { position: absolute; left: 0; right: 0; height: 7px;
+    background: repeating-linear-gradient(45deg, var(--accent) 0 11px, var(--bg-primary) 11px 22px); }
+.ab-stripe.top { top: 0; } .ab-stripe.bottom { bottom: 0; }
+
+.ab-brand { display: flex; align-items: center; gap: 10px; }
+.ab-brand img { border-radius: 5px; }
+.ab-brand .bn { font-family: var(--heading); font-weight: 600; letter-spacing: 0.04em; line-height: 1.1; }
+.ab-brand .bn span { display: block; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.16em; }
+.ab-eyebrow { font-family: var(--heading); font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); }
+.ab-h { font-family: var(--heading); font-weight: 700; line-height: 1.02; letter-spacing: -0.01em; }
+.ab-h em { color: var(--accent); font-style: normal; }
+.ab-sub { color: var(--text-secondary); line-height: 1.45; }
+.ab-pill { display: inline-flex; align-items: center; gap: 8px; font-family: var(--heading); font-weight: 600;
+    background: var(--accent); color: #1a1206; border-radius: 30px; }
+.ab-proc { font-family: var(--heading); color: var(--text-muted); letter-spacing: 0.04em; }
+.ab-proc b { color: var(--accent); }
+
+/* Product motif sizing helper */
+.ab-motif { display:flex; align-items:center; justify-content:center; }
+.ab-motif svg { width: 100%; height: 100%; }
+
+/* =========================================================
+   1) WEB HERO BANNER — 1600 x 500
+   ========================================================= */
+.ab-hero { width: 1600px; height: 500px; display: grid; grid-template-columns: 1.5fr 1fr;
+    align-items: center; padding: 0 90px; }
+.ab-hero .ab-eyebrow { font-size: 16px; margin-bottom: 18px; }
+.ab-hero .ab-h { font-size: 64px; }
+.ab-hero .ab-sub { font-size: 21px; margin-top: 18px; max-width: 30ch; }
+.ab-hero .ab-pill { font-size: 16px; padding: 11px 22px; margin-top: 26px; }
+.ab-hero .ab-motif { height: 360px; }
+.ab-hero .corner-brand { position: absolute; top: 34px; right: 90px; }
+.ab-hero .corner-brand img { width: 40px; height: 40px; }
+.ab-hero .corner-brand .bn { font-size: 15px; } .ab-hero .corner-brand .bn span { font-size: 9px; }
+
+/* =========================================================
+   2) OG / LINK CARD — 1200 x 630
+   ========================================================= */
+.ab-og { width: 1200px; height: 630px; display: flex; flex-direction: column;
+    justify-content: space-between; padding: 64px 72px; }
+.ab-og .ab-brand img { width: 46px; height: 46px; }
+.ab-og .ab-brand .bn { font-size: 18px; } .ab-og .ab-brand .bn span { font-size: 10px; }
+.ab-og .ab-eyebrow { font-size: 16px; margin-bottom: 14px; }
+.ab-og .ab-h { font-size: 66px; max-width: 16ch; }
+.ab-og .ab-sub { font-size: 22px; margin-top: 18px; max-width: 34ch; }
+.ab-og .ab-foot { display: flex; align-items: center; gap: 22px; font-family: var(--heading); font-size: 17px; color: var(--text-secondary); }
+.ab-og .ab-foot b { color: var(--accent); }
+.ab-og .ab-motif { position: absolute; right: 60px; top: 50%; transform: translateY(-50%); width: 300px; height: 300px; opacity: 0.92; }
+
+/* =========================================================
+   3) INSTAGRAM SQUARE — 1080 x 1080
+   ========================================================= */
+.ab-sq { width: 1080px; height: 1080px; display: flex; flex-direction: column;
+    justify-content: space-between; padding: 84px 80px; }
+.ab-sq .ab-brand img { width: 56px; height: 56px; }
+.ab-sq .ab-brand .bn { font-size: 22px; } .ab-sq .ab-brand .bn span { font-size: 12px; }
+.ab-sq .ab-motif { height: 360px; margin: 8px 0; }
+.ab-sq .ab-eyebrow { font-size: 20px; margin-bottom: 20px; }
+.ab-sq .ab-h { font-size: 88px; }
+.ab-sq .ab-sub { font-size: 27px; margin-top: 22px; max-width: 24ch; }
+.ab-sq .ab-pill { font-size: 21px; padding: 14px 30px; margin-top: 30px; }
+
+/* =========================================================
+   4) STORY / REEL — 1080 x 1920
+   ========================================================= */
+.ab-story { width: 1080px; height: 1920px; display: flex; flex-direction: column;
+    justify-content: space-between; padding: 130px 88px; text-align: center; align-items: center; }
+.ab-story .ab-brand { justify-content: center; }
+.ab-story .ab-brand img { width: 62px; height: 62px; }
+.ab-story .ab-brand .bn { font-size: 24px; text-align: left; } .ab-story .ab-brand .bn span { font-size: 13px; }
+.ab-story .ab-motif { width: 560px; height: 560px; }
+.ab-story .ab-eyebrow { font-size: 24px; margin-bottom: 26px; justify-content: center; }
+.ab-story .ab-h { font-size: 104px; }
+.ab-story .ab-sub { font-size: 32px; margin-top: 28px; max-width: 20ch; }
+.ab-story .ab-pill { font-size: 26px; padding: 18px 40px; margin-top: 8px; }
+.ab-story .ab-proc { font-size: 22px; margin-top: 24px; }
+
+/* =========================================================
+   5) EMAIL HEADER — 600 x 240
+   ========================================================= */
+.ab-email { width: 600px; height: 240px; display: grid; grid-template-columns: 1.4fr 1fr;
+    align-items: center; padding: 0 38px; }
+.ab-email .corner-brand { position: absolute; top: 20px; left: 38px; display: flex; align-items: center; gap: 8px; }
+.ab-email .corner-brand img { width: 26px; height: 26px; border-radius: 4px; }
+.ab-email .corner-brand .bn { font-family: var(--heading); font-weight: 600; font-size: 11px; letter-spacing: 0.04em; }
+.ab-email .ab-eyebrow { font-size: 11px; margin-bottom: 9px; margin-top: 30px; }
+.ab-email .ab-h { font-size: 31px; }
+.ab-email .ab-sub { font-size: 13px; margin-top: 9px; max-width: 26ch; }
+.ab-email .ab-motif { height: 150px; }
+
+/* Reusable product motif markup -> styled via parent height */
+</style>
+</head>
+<body>
+
+<div class="page-head">
+    <h1>Griffin Heat Shields — <em>Launch Visual Kit</em></h1>
+    <p>Brand-accurate hero artboards at real export dimensions. To export a PNG, open this file, zoom to 100%, and screenshot the artboard at 1:1 — or right-click → “Capture node screenshot” in DevTools (Elements panel) for a pixel-exact clip. Each board uses only verified Griffin copy and the MP amber palette from <code>mptools.ca</code>.</p>
+</div>
+
+<div class="board-wrap">
+
+    <!-- ===== 1. WEB HERO 1600x500 ===== -->
+    <div class="board-label"><b>01</b> Web hero banner — 1600 × 500 px</div>
+    <div class="scroller">
+        <div class="artboard ab-hero" id="hero-1600x500">
+            <div class="ab-stripe top"></div>
+            <div class="corner-brand ab-brand">
+                <img src="assets/mp-logo.png" alt="MP">
+                <div class="bn">MP Cutting Tools<span>Montreal Distributor</span></div>
+            </div>
+            <div>
+                <div class="ab-eyebrow">New · Welding Hand Protection</div>
+                <div class="ab-h">Griffin Heat Shields,<br>now in <em>Montreal</em>.</div>
+                <div class="ab-sub">Reversible backhand pads that make your gloves last 2–3× longer.</div>
+                <span class="ab-pill">Get a Quote →</span>
+            </div>
+            <div class="ab-motif" aria-hidden="true">
+                <svg viewBox="0 0 300 320" xmlns="http://www.w3.org/2000/svg"><rect x="115" y="20" width="70" height="50" rx="6" fill="var(--accent-dark)" stroke="#5a3a14" stroke-width="2"/><rect x="50" y="60" width="200" height="240" rx="14" fill="var(--accent)" stroke="var(--accent-dark)" stroke-width="3"/><line x1="150" y1="70" x2="150" y2="290" stroke="var(--accent-dark)" stroke-width="2" stroke-dasharray="6 6" opacity="0.7"/><circle cx="150" cy="180" r="10" fill="#f5e3c3" stroke="var(--accent-dark)" stroke-width="2"/><rect x="60" y="70" width="180" height="220" rx="10" fill="none" stroke="#f5e3c3" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.55"/></svg>
+            </div>
+            <div class="ab-stripe bottom"></div>
+        </div>
+    </div>
+
+    <!-- ===== 2. OG / LINK CARD 1200x630 ===== -->
+    <div class="board-label"><b>02</b> Open Graph / link card — 1200 × 630 px</div>
+    <div class="scroller">
+        <div class="artboard ab-og" id="og-1200x630">
+            <div class="ab-stripe top"></div>
+            <div class="ab-brand">
+                <img src="assets/mp-logo.png" alt="MP">
+                <div class="bn">MP Cutting Tools<span>Montreal Distributor</span></div>
+            </div>
+            <div>
+                <div class="ab-eyebrow">New · Welding Hand Protection</div>
+                <div class="ab-h">Protect the hand.<br>Save the <em>glove.</em></div>
+                <div class="ab-sub">Griffin reversible backhand pads — now stocked in Montreal, priced in CAD.</div>
+            </div>
+            <div class="ab-foot"><b>mptools.ca</b> · (514) 366-7000 · MIG · TIG · Stick · Flux · Plasma · Torch</div>
+            <div class="ab-motif" aria-hidden="true">
+                <svg viewBox="0 0 300 320" xmlns="http://www.w3.org/2000/svg"><rect x="115" y="20" width="70" height="50" rx="6" fill="var(--accent-dark)" stroke="#5a3a14" stroke-width="2"/><rect x="50" y="60" width="200" height="240" rx="14" fill="var(--accent)" stroke="var(--accent-dark)" stroke-width="3"/><line x1="150" y1="70" x2="150" y2="290" stroke="var(--accent-dark)" stroke-width="2" stroke-dasharray="6 6" opacity="0.7"/><circle cx="150" cy="180" r="10" fill="#f5e3c3" stroke="var(--accent-dark)" stroke-width="2"/><rect x="60" y="70" width="180" height="220" rx="10" fill="none" stroke="#f5e3c3" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.55"/></svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 3. INSTAGRAM SQUARE 1080x1080 ===== -->
+    <div class="board-label"><b>03</b> Instagram / feed square — 1080 × 1080 px</div>
+    <div class="scroller">
+        <div class="artboard ab-sq" id="square-1080x1080">
+            <div class="ab-stripe top"></div>
+            <div class="ab-brand">
+                <img src="assets/mp-logo.png" alt="MP">
+                <div class="bn">MP Cutting Tools<span>Montreal Distributor</span></div>
+            </div>
+            <div class="ab-motif" aria-hidden="true">
+                <svg viewBox="0 0 300 320" xmlns="http://www.w3.org/2000/svg"><rect x="115" y="20" width="70" height="50" rx="6" fill="var(--accent-dark)" stroke="#5a3a14" stroke-width="2"/><rect x="50" y="60" width="200" height="240" rx="14" fill="var(--accent)" stroke="var(--accent-dark)" stroke-width="3"/><line x1="150" y1="70" x2="150" y2="290" stroke="var(--accent-dark)" stroke-width="2" stroke-dasharray="6 6" opacity="0.7"/><circle cx="150" cy="180" r="10" fill="#f5e3c3" stroke="var(--accent-dark)" stroke-width="2"/><rect x="60" y="70" width="180" height="220" rx="10" fill="none" stroke="#f5e3c3" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.55"/></svg>
+            </div>
+            <div>
+                <div class="ab-eyebrow">Now in Montreal</div>
+                <div class="ab-h">Gloves last<br><em>2–3× longer.</em></div>
+                <div class="ab-sub">Griffin reversible backhand welding pads.</div>
+                <span class="ab-pill">Get a Quote →</span>
+            </div>
+            <div class="ab-stripe bottom"></div>
+        </div>
+    </div>
+
+    <!-- ===== 4. STORY 1080x1920 ===== -->
+    <div class="board-label"><b>04</b> Story / Reel — 1080 × 1920 px</div>
+    <div class="scroller">
+        <div class="artboard ab-story" id="story-1080x1920">
+            <div class="ab-stripe top"></div>
+            <div class="ab-brand">
+                <img src="assets/mp-logo.png" alt="MP">
+                <div class="bn">MP Cutting Tools<span>Montreal Distributor</span></div>
+            </div>
+            <div class="ab-motif" aria-hidden="true">
+                <svg viewBox="0 0 300 320" xmlns="http://www.w3.org/2000/svg"><rect x="115" y="20" width="70" height="50" rx="6" fill="var(--accent-dark)" stroke="#5a3a14" stroke-width="2"/><rect x="50" y="60" width="200" height="240" rx="14" fill="var(--accent)" stroke="var(--accent-dark)" stroke-width="3"/><line x1="150" y1="70" x2="150" y2="290" stroke="var(--accent-dark)" stroke-width="2" stroke-dasharray="6 6" opacity="0.7"/><circle cx="150" cy="180" r="10" fill="#f5e3c3" stroke="var(--accent-dark)" stroke-width="2"/><rect x="60" y="70" width="180" height="220" rx="10" fill="none" stroke="#f5e3c3" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.55"/></svg>
+            </div>
+            <div>
+                <div class="ab-eyebrow">Now in Montreal</div>
+                <div class="ab-h">Protect the<br>hand. Save<br>the <em>glove.</em></div>
+                <div class="ab-sub">Reversible backhand pads that take the radiant-heat hit instead of your leather.</div>
+                <div class="ab-proc"><b>MIG · TIG · Stick · Flux · Plasma · Torch</b></div>
+            </div>
+            <span class="ab-pill">mptools.ca · Get a Quote →</span>
+            <div class="ab-stripe bottom"></div>
+        </div>
+    </div>
+
+    <!-- ===== 5. EMAIL HEADER 600x240 ===== -->
+    <div class="board-label"><b>05</b> Email header — 600 × 240 px</div>
+    <div class="scroller">
+        <div class="artboard ab-email" id="email-600x240">
+            <div class="ab-stripe top"></div>
+            <div class="corner-brand">
+                <img src="assets/mp-logo.png" alt="MP">
+                <div class="bn">MP Cutting Tools</div>
+            </div>
+            <div>
+                <div class="ab-eyebrow">New · Now in Montreal</div>
+                <div class="ab-h">Griffin <em>Heat Shields</em></div>
+                <div class="ab-sub">Gloves that last 2–3× longer. Reversible backhand welding pads.</div>
+            </div>
+            <div class="ab-motif" aria-hidden="true">
+                <svg viewBox="0 0 300 320" xmlns="http://www.w3.org/2000/svg"><rect x="115" y="20" width="70" height="50" rx="6" fill="var(--accent-dark)" stroke="#5a3a14" stroke-width="2"/><rect x="50" y="60" width="200" height="240" rx="14" fill="var(--accent)" stroke="var(--accent-dark)" stroke-width="3"/><line x1="150" y1="70" x2="150" y2="290" stroke="var(--accent-dark)" stroke-width="2" stroke-dasharray="6 6" opacity="0.7"/><circle cx="150" cy="180" r="10" fill="#f5e3c3" stroke="var(--accent-dark)" stroke-width="2"/><rect x="60" y="70" width="180" height="220" rx="10" fill="none" stroke="#f5e3c3" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.55"/></svg>
+            </div>
+            <div class="ab-stripe bottom"></div>
+        </div>
+    </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Griffin Heat Shields — Dealer Pitch Deck | MP Cutting Tools</title>
+
+<!-- Brand fonts: matches mptools.ca exactly (Space Grotesk headings + Inter body) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+
+<style>
+/* ===========================================
+   THEME — pulled verbatim from mptools.ca tokens
+   Change these to retheme the whole deck.
+   =========================================== */
+:root {
+    --bg-primary:   #0f0e0d;
+    --bg-secondary: #17160f;
+    --bg-card:      #1d1c18;
+    --bg-card-hover:#23221d;
+    --text-primary:   #e8e6e1;
+    --text-secondary: #9a9890;
+    --text-muted:     #8a8980;
+    --accent:        #d4943a;  /* MP amber */
+    --accent-dark:   #b07a2e;
+    --accent-light:  #e8b36a;
+    --accent-steel:  #7a9bb5;  /* secondary steel-blue */
+    --border:        #2a2922;
+    --border-light:  #33322a;
+
+    --heading: 'Space Grotesk', system-ui, sans-serif;
+    --body: 'Inter', system-ui, sans-serif;
+
+    /* Typography — clamp() for viewport fit (skill requirement) */
+    --title-size: clamp(1.6rem, 5.5vw, 4.2rem);
+    --h2-size:    clamp(1.25rem, 3.6vw, 2.6rem);
+    --h3-size:    clamp(1rem, 2.4vw, 1.6rem);
+    --body-size:  clamp(0.8rem, 1.45vw, 1.1rem);
+    --small-size: clamp(0.65rem, 1vw, 0.85rem);
+    --mono-xl:    clamp(2.2rem, 7vw, 6rem);
+
+    --slide-padding: clamp(1.25rem, 4.5vw, 4.5rem);
+    --content-gap: clamp(0.6rem, 2vw, 2rem);
+    --element-gap: clamp(0.3rem, 1vw, 1rem);
+
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --duration-normal: 0.6s;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: var(--body);
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ===========================================
+   VIEWPORT FITTING: MANDATORY BASE (viewport-base.css)
+   =========================================== */
+html, body { height: 100%; overflow-x: hidden; }
+html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+
+.slide {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+.slide-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-height: 100%;
+    overflow: hidden;
+    padding: var(--slide-padding);
+    position: relative;
+    z-index: 2;
+}
+img, .image-container { max-width: 100%; max-height: min(50vh, 400px); object-fit: contain; }
+
+@media (max-height: 700px) {
+    :root {
+        --slide-padding: clamp(0.9rem, 3vw, 2.2rem);
+        --content-gap: clamp(0.4rem, 1.5vw, 1rem);
+        --title-size: clamp(1.4rem, 4.8vw, 2.8rem);
+        --h2-size: clamp(1.05rem, 3vw, 1.9rem);
+        --mono-xl: clamp(1.8rem, 6vw, 4rem);
+    }
+}
+@media (max-height: 600px) {
+    :root {
+        --slide-padding: clamp(0.6rem, 2.5vw, 1.5rem);
+        --content-gap: clamp(0.3rem, 1vw, 0.75rem);
+        --title-size: clamp(1.2rem, 4vw, 2.2rem);
+        --body-size: clamp(0.72rem, 1.2vw, 0.95rem);
+    }
+    .nav-dots, .keyboard-hint, .decorative { display: none; }
+}
+@media (max-height: 500px) {
+    :root {
+        --slide-padding: clamp(0.5rem, 2vw, 1rem);
+        --title-size: clamp(1.05rem, 3.5vw, 1.6rem);
+        --h2-size: clamp(0.95rem, 2.5vw, 1.3rem);
+        --body-size: clamp(0.66rem, 1vw, 0.85rem);
+    }
+}
+@media (max-width: 640px) {
+    :root { --title-size: clamp(1.4rem, 8vw, 2.6rem); }
+    .grid, .feature-grid, .range-table { grid-template-columns: 1fr !important; }
+    .two-col { grid-template-columns: 1fr !important; }
+    .econ-row { flex-direction: column !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.2s !important; }
+    html { scroll-behavior: auto; }
+    .hazard-bar { animation: none !important; }
+}
+
+/* ===========================================
+   SHARED BRAND ELEMENTS
+   =========================================== */
+.eyebrow {
+    font-family: var(--heading);
+    font-size: var(--small-size);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6em;
+}
+.eyebrow::before {
+    content: ""; width: clamp(18px, 3vw, 38px); height: 2px;
+    background: var(--accent); display: inline-block;
+}
+h1, h2, h3 { font-family: var(--heading); line-height: 1.05; font-weight: 700; }
+h1 { font-size: var(--title-size); letter-spacing: -0.015em; }
+h2 { font-size: var(--h2-size); letter-spacing: -0.01em; }
+h3 { font-size: var(--h3-size); }
+em { color: var(--accent); font-style: normal; }
+p { font-size: var(--body-size); color: var(--text-secondary); line-height: 1.55; max-width: 62ch; }
+
+/* Hazard stripe accent (industrial motif) */
+.hazard-bar {
+    height: clamp(6px, 1vh, 10px);
+    width: 100%;
+    background: repeating-linear-gradient(
+        45deg,
+        var(--accent) 0 14px,
+        var(--bg-primary) 14px 28px
+    );
+    background-size: 200% 100%;
+    animation: stripe-slide 14s linear infinite;
+}
+.hazard-bar.top { position: absolute; top: 0; left: 0; z-index: 5; opacity: 0.9; }
+.hazard-bar.bottom { position: absolute; bottom: 0; left: 0; z-index: 5; opacity: 0.9; }
+@keyframes stripe-slide { from { background-position: 0 0; } to { background-position: 200% 0; } }
+
+/* Slide index tag, bottom-right */
+.slide-tag {
+    position: absolute; bottom: clamp(0.8rem,2vh,1.8rem); right: clamp(0.9rem,3vw,3rem);
+    font-family: var(--heading); font-size: var(--small-size);
+    color: var(--text-muted); letter-spacing: 0.1em; z-index: 6;
+}
+.slide-tag b { color: var(--accent); }
+
+/* Buttons */
+.btn {
+    display: inline-flex; align-items: center; gap: 0.5em;
+    font-family: var(--heading); font-weight: 600;
+    font-size: var(--body-size);
+    padding: 0.7em 1.3em; border-radius: 8px; text-decoration: none;
+    transition: transform 0.2s var(--ease-out-expo), background 0.2s;
+}
+.btn-primary { background: var(--accent); color: #1a1206; }
+.btn-primary:hover { transform: translateY(-2px); background: var(--accent-light); }
+.btn-outline { border: 1.5px solid var(--border-light); color: var(--text-primary); }
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ===========================================
+   REVEAL ANIMATIONS
+   =========================================== */
+.reveal { opacity: 0; transform: translateY(28px);
+    transition: opacity var(--duration-normal) var(--ease-out-expo),
+                transform var(--duration-normal) var(--ease-out-expo); }
+.slide.visible .reveal { opacity: 1; transform: translateY(0); }
+.slide.visible .reveal:nth-child(1) { transition-delay: 0.05s; }
+.slide.visible .reveal:nth-child(2) { transition-delay: 0.15s; }
+.slide.visible .reveal:nth-child(3) { transition-delay: 0.25s; }
+.slide.visible .reveal:nth-child(4) { transition-delay: 0.35s; }
+.slide.visible .reveal:nth-child(5) { transition-delay: 0.45s; }
+.slide.visible .reveal:nth-child(6) { transition-delay: 0.55s; }
+.r-d1 { transition-delay: 0.15s !important; }
+.r-d2 { transition-delay: 0.3s !important; }
+.r-d3 { transition-delay: 0.45s !important; }
+.r-d4 { transition-delay: 0.6s !important; }
+.r-d5 { transition-delay: 0.75s !important; }
+
+/* ===========================================
+   PROGRESS BAR + NAV DOTS
+   =========================================== */
+.progress-bar { position: fixed; top: 0; left: 0; height: 3px; background: var(--accent);
+    width: 0; z-index: 100; transition: width 0.2s ease; box-shadow: 0 0 12px var(--accent); }
+.nav-dots { position: fixed; right: clamp(0.6rem,1.6vw,1.4rem); top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 0.7rem; z-index: 100; }
+.nav-dots button { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--border-light);
+    background: transparent; cursor: pointer; padding: 0; transition: all 0.25s; }
+.nav-dots button:hover { border-color: var(--accent); }
+.nav-dots button.active { background: var(--accent); border-color: var(--accent); transform: scale(1.35); }
+.keyboard-hint { position: fixed; bottom: clamp(0.6rem,2vh,1.3rem); left: 50%; transform: translateX(-50%);
+    font-size: var(--small-size); color: var(--text-muted); z-index: 100; letter-spacing: 0.05em;
+    background: rgba(15,14,13,0.7); padding: 0.3em 0.9em; border-radius: 20px; border: 1px solid var(--border); }
+
+/* ===========================================
+   SLIDE-SPECIFIC LAYOUTS
+   =========================================== */
+
+/* Cover */
+.cover { background:
+    radial-gradient(ellipse 120% 80% at 70% 20%, rgba(212,148,58,0.14), transparent 60%),
+    var(--bg-primary); }
+.cover .slide-content { justify-content: space-between; padding-top: clamp(2rem,7vh,5rem); padding-bottom: clamp(2rem,7vh,5rem); }
+.cover-top { display: flex; align-items: center; gap: 0.8rem; }
+.cover-top img { width: clamp(36px,6vw,56px); height: auto; border-radius: 6px; }
+.cover-brand { font-family: var(--heading); font-weight: 600; letter-spacing: 0.06em; font-size: var(--body-size); }
+.cover-brand span { color: var(--text-muted); display: block; font-size: var(--small-size); letter-spacing: 0.16em; text-transform: uppercase; }
+.cover h1 { max-width: 16ch; }
+.cover-sub { margin-top: clamp(0.6rem,1.6vh,1.2rem); max-width: 48ch; font-size: clamp(0.9rem,1.7vw,1.3rem); color: var(--text-secondary); }
+.cover-foot { display: flex; flex-wrap: wrap; gap: 1.4rem; align-items: center; font-size: var(--small-size); color: var(--text-muted); }
+.cover-foot b { color: var(--text-primary); font-family: var(--heading); }
+
+/* Generic centered content head */
+.lead-head { max-width: 22ch; margin-bottom: clamp(0.5rem,1.5vh,1.2rem); }
+
+/* Problem stat row */
+.stat-band { display: flex; flex-wrap: wrap; gap: clamp(1rem,4vw,3.5rem); margin-top: clamp(0.8rem,2.5vh,2rem); }
+.stat-band .stat { }
+.stat-num { font-family: var(--heading); font-weight: 700; font-size: var(--mono-xl); color: var(--accent); line-height: 1; }
+.stat-label { font-size: var(--small-size); color: var(--text-secondary); margin-top: 0.4em; max-width: 24ch; }
+
+/* Two-column product */
+.two-col { display: grid; grid-template-columns: 1fr 0.85fr; gap: clamp(1.2rem,4vw,3.5rem); align-items: center; }
+.product-visual {
+    aspect-ratio: 1/1; max-height: min(46vh, 420px); width: 100%;
+    background: radial-gradient(circle at 50% 40%, var(--bg-card-hover), var(--bg-card));
+    border: 1px solid var(--border); border-radius: 16px;
+    display: flex; align-items: center; justify-content: center; padding: 8%;
+}
+.product-visual svg { width: 100%; height: 100%; }
+
+/* Economics callout */
+.econ-row { display: flex; gap: clamp(1rem,3vw,2.5rem); margin-top: clamp(0.8rem,2vh,1.6rem); align-items: stretch; }
+.econ-card { flex: 1; background: var(--bg-card); border: 1px solid var(--border); border-radius: 14px;
+    padding: clamp(0.9rem,2.2vw,1.6rem); }
+.econ-card.hot { border-color: var(--accent); background: linear-gradient(160deg, rgba(212,148,58,0.1), var(--bg-card)); }
+.econ-card .k { font-family: var(--heading); font-weight: 700; font-size: clamp(1.6rem,4vw,2.8rem); color: var(--accent); line-height: 1; }
+.econ-card .t { font-size: var(--small-size); color: var(--text-secondary); margin-top: 0.5em; }
+
+/* Feature grid */
+.feature-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(0.7rem,1.6vw,1.2rem);
+    margin-top: clamp(0.8rem,2vh,1.6rem); }
+.feature-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+    padding: clamp(0.8rem,2vw,1.4rem); transition: border-color 0.2s, transform 0.2s; }
+.feature-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+.feature-card .ic { width: clamp(28px,4vw,40px); height: clamp(28px,4vw,40px); border-radius: 9px;
+    background: rgba(212,148,58,0.14); display: flex; align-items: center; justify-content: center;
+    color: var(--accent); margin-bottom: 0.6em; }
+.feature-card h3 { font-size: var(--h3-size); margin-bottom: 0.25em; }
+.feature-card p { font-size: var(--small-size); }
+
+/* Spec grid */
+.spec-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(0.5rem,1.4vw,1rem);
+    margin-top: clamp(0.8rem,2vh,1.5rem); }
+.spec-grid > div { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
+    padding: clamp(0.7rem,1.6vw,1.1rem); }
+.spec-grid .sl { font-size: var(--small-size); color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; }
+.spec-grid .sv { font-family: var(--heading); font-weight: 600; font-size: clamp(0.85rem,1.6vw,1.2rem); color: var(--text-primary); margin-top: 0.3em; }
+
+/* Range table */
+.range-table { width: 100%; border-collapse: collapse; margin-top: clamp(0.7rem,2vh,1.4rem); font-size: var(--small-size); }
+.range-table th { text-align: left; font-family: var(--heading); color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; padding: 0.5em 0.7em;
+    border-bottom: 1.5px solid var(--border-light); font-size: clamp(0.6rem,0.95vw,0.78rem); }
+.range-table td { padding: clamp(0.4em,1vh,0.7em) 0.7em; border-bottom: 1px solid var(--border); color: var(--text-secondary); }
+.range-table tr:hover td { background: var(--bg-card); }
+.range-table .nm { color: var(--text-primary); font-weight: 500; }
+.range-table .sku { font-family: var(--heading); color: var(--accent); font-weight: 600; }
+.range-table tr.lead td { background: rgba(212,148,58,0.08); }
+.range-table tr.lead .nm::after { content: " ◆ stocked"; color: var(--accent); font-size: 0.82em; font-weight: 600; }
+
+/* Packaging tiers */
+.tier-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(0.6rem,1.5vw,1rem);
+    margin-top: clamp(0.8rem,2vh,1.6rem); }
+.tier { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+    padding: clamp(0.8rem,2vw,1.4rem); text-align: center; }
+.tier.feature { border-color: var(--accent); background: linear-gradient(165deg, rgba(212,148,58,0.1), var(--bg-card)); }
+.tier .qty { font-family: var(--heading); font-weight: 700; font-size: clamp(1.4rem,3.4vw,2.4rem); color: var(--accent); line-height: 1; }
+.tier .nm { font-size: var(--small-size); color: var(--text-primary); margin-top: 0.5em; font-weight: 500; }
+.tier .d { font-size: clamp(0.6rem,0.95vw,0.78rem); color: var(--text-muted); margin-top: 0.3em; }
+
+/* Distributor split */
+.dist-split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.2rem,4vw,3rem); align-items: center; }
+.dist-split img { width: 100%; max-height: min(52vh, 440px); border-radius: 14px; border: 1px solid var(--border); }
+.dist-list { list-style: none; display: flex; flex-direction: column; gap: clamp(0.5rem,1.4vh,1rem); margin-top: clamp(0.6rem,1.6vh,1.2rem); }
+.dist-list li { display: flex; gap: 0.7em; align-items: flex-start; font-size: var(--body-size); color: var(--text-secondary); }
+.dist-list li::before { content: "→"; color: var(--accent); font-weight: 700; flex-shrink: 0; }
+.dist-list b { color: var(--text-primary); font-weight: 600; }
+
+/* Closing / ask */
+.ask { background:
+    radial-gradient(ellipse 100% 80% at 30% 90%, rgba(212,148,58,0.16), transparent 60%),
+    var(--bg-secondary); }
+.ask .slide-content { align-items: flex-start; }
+.contact-card { margin-top: clamp(1rem,3vh,2rem); display: flex; flex-wrap: wrap; gap: clamp(1rem,4vw,3rem); }
+.contact-card .ci .l { font-size: var(--small-size); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+.contact-card .ci .v { font-family: var(--heading); font-weight: 600; font-size: clamp(0.95rem,2vw,1.4rem); color: var(--text-primary); margin-top: 0.2em; }
+.contact-card .ci .v a { color: inherit; text-decoration: none; }
+.contact-card .ci .v a:hover { color: var(--accent); }
+.ask-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: clamp(1rem,3vh,2rem); }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+<nav class="nav-dots" id="navDots" aria-label="Slide navigation"></nav>
+<div class="keyboard-hint">← → / scroll to navigate</div>
+
+<!-- ============ SLIDE 1 — COVER ============ -->
+<section class="slide cover" data-title="Cover">
+    <div class="hazard-bar top"></div>
+    <div class="slide-content">
+        <div class="cover-top reveal">
+            <img src="assets/mp-logo.png" alt="MP Cutting Tools logo">
+            <div class="cover-brand">MP Cutting Tools<span>Montreal Distributor</span></div>
+        </div>
+        <div>
+            <div class="eyebrow reveal" style="margin-bottom: clamp(0.6rem,1.6vh,1.2rem);">Dealer &amp; Distributor Brief</div>
+            <h1 class="reveal r-d1">Griffin Heat Shields,<br>now in <em>Montreal</em>.</h1>
+            <p class="cover-sub reveal r-d2">The patented reversible backhand welding pad that makes welders' gloves last 2&ndash;3&times; longer &mdash; stocked and shipped from Montreal in CAD.</p>
+        </div>
+        <div class="cover-foot reveal r-d3">
+            <span><b>mptools.ca</b></span>
+            <span>(514)&nbsp;366-7000</span>
+            <span>alex@mpcuttingtools.ca</span>
+        </div>
+    </div>
+    <div class="hazard-bar bottom"></div>
+    <div class="slide-tag"><b>01</b> / 10</div>
+</section>
+
+<!-- ============ SLIDE 2 — THE PROBLEM ============ -->
+<section class="slide" data-title="The problem">
+    <div class="slide-content">
+        <div class="eyebrow reveal">The problem on the bench</div>
+        <h2 class="lead-head reveal r-d1">Welders burn through gloves <em>at the knuckle.</em></h2>
+        <p class="reveal r-d2">Radiant heat off the arc cooks the back of the hand and wrist. The leather cracks open where it bends &mdash; long before the rest of the glove is worn. A $60 pair gets retired early, again and again. Your welding-supply and fab-shop customers feel that as a recurring consumable cost they've just accepted.</p>
+        <div class="stat-band">
+            <div class="stat reveal r-d3">
+                <div class="stat-num">$60+</div>
+                <div class="stat-label">per pair of quality welding gloves, retired early</div>
+            </div>
+            <div class="stat reveal r-d4">
+                <div class="stat-num">1200&deg;F</div>
+                <div class="stat-label">continuous radiant heat the back of the hand takes</div>
+            </div>
+            <div class="stat reveal r-d5">
+                <div class="stat-num">Repeat</div>
+                <div class="stat-label">a cost cycle that never stops &mdash; until the heat is shielded</div>
+            </div>
+        </div>
+    </div>
+    <div class="slide-tag"><b>02</b> / 10</div>
+</section>
+
+<!-- ============ SLIDE 3 — THE PRODUCT ============ -->
+<section class="slide" data-title="The product">
+    <div class="slide-content">
+        <div class="two-col">
+            <div>
+                <div class="eyebrow reveal">The product</div>
+                <h2 class="reveal r-d1" style="margin:0.4em 0;">Griffin Super Hand Cooler <em>1000A</em></h2>
+                <p class="reveal r-d2">A lightweight, reversible backhand pad that takes the radiant-heat hit instead of the glove. The welder straps it over the back of the hand; it shields the knuckle and wrist from the arc, then flips over to double its usable life.</p>
+                <p class="reveal r-d3" style="margin-top:0.8em; color:var(--text-primary);"><b>One pad covers every process</b> &mdash; MIG, TIG, stick, flux core, plasma and oxy-fuel.</p>
+            </div>
+            <div class="product-visual reveal r-d2" aria-hidden="true">
+                <!-- Product motif matches the SVG used on mptools.ca -->
+                <svg viewBox="0 0 300 320" xmlns="http://www.w3.org/2000/svg" focusable="false">
+                    <rect x="115" y="20" width="70" height="50" rx="6" fill="var(--accent-dark)" stroke="#5a3a14" stroke-width="2"/>
+                    <rect x="50" y="60" width="200" height="240" rx="14" fill="var(--accent)" stroke="var(--accent-dark)" stroke-width="3"/>
+                    <line x1="150" y1="70" x2="150" y2="290" stroke="var(--accent-dark)" stroke-width="2" stroke-dasharray="6 6" opacity="0.7"/>
+                    <circle cx="150" cy="180" r="10" fill="#f5e3c3" stroke="var(--accent-dark)" stroke-width="2"/>
+                    <rect x="60" y="70" width="180" height="220" rx="10" fill="none" stroke="#f5e3c3" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.55"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+    <div class="slide-tag"><b>03</b> / 10</div>
+</section>
+
+<!-- ============ SLIDE 4 — THE ECONOMICS ============ -->
+<section class="slide" data-title="The economics">
+    <div class="slide-content">
+        <div class="eyebrow reveal">Why it sells itself</div>
+        <h2 class="lead-head reveal r-d1">The pad pays for itself in <em>glove life.</em></h2>
+        <p class="reveal r-d2">The pad takes the radiant-heat hit instead of the leather. The same glove pushes through 2&ndash;3&times; more shifts before it cracks open. For your customer that's a clear consumable saving; for you it's a fast-moving, repeat-purchase counter item.</p>
+        <div class="econ-row">
+            <div class="econ-card hot reveal r-d3">
+                <div class="k">2&ndash;3&times;</div>
+                <div class="t">more shifts out of the same pair of gloves once the pad takes the heat</div>
+            </div>
+            <div class="econ-card reveal r-d4">
+                <div class="k">2&times;</div>
+                <div class="t">usable life per pad &mdash; it's fully reversible, flip and keep going</div>
+            </div>
+            <div class="econ-card reveal r-d5">
+                <div class="k">1 SKU</div>
+                <div class="t">covers every welding process your customers run</div>
+            </div>
+        </div>
+    </div>
+    <div class="slide-tag"><b>04</b> / 10</div>
+</section>
+
+<!-- ============ SLIDE 5 — WHY WELDERS USE IT ============ -->
+<section class="slide" data-title="Why welders use it">
+    <div class="slide-content">
+        <div class="eyebrow reveal">What it does on the bench</div>
+        <h2 class="lead-head reveal r-d1">Protect the hand. Save the <em>glove.</em></h2>
+        <div class="feature-grid">
+            <div class="feature-card reveal r-d2">
+                <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C12 2 5 8 5 14a7 7 0 0 0 14 0c0-2-1-4-2-5"/><path d="M12 22a4 4 0 0 0 4-4c0-2-2-3-2-5"/></svg></div>
+                <h3>Extends glove life 2&ndash;3&times;</h3>
+                <p>The pad takes the radiant-heat hit instead of the leather, so the same glove lasts far longer.</p>
+            </div>
+            <div class="feature-card reveal r-d3">
+                <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 10l7-7 7 7"/><circle cx="12" cy="16" r="3"/></svg></div>
+                <h3>Blocks radiant heat</h3>
+                <p>Shields the back of the hand and wrist from the arc.</p>
+            </div>
+            <div class="feature-card reveal r-d4">
+                <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/></svg></div>
+                <h3>Fully reversible</h3>
+                <p>Flip it over and double the usable life of every pad.</p>
+            </div>
+            <div class="feature-card reveal r-d5">
+                <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 7l-9 9-2 5 5-2 9-9M14 7l3-3 4 4-3 3M14 7l4 4"/></svg></div>
+                <h3>Works across processes</h3>
+                <p>One pad for MIG, TIG, stick, flux core, plasma and oxy-fuel.</p>
+            </div>
+        </div>
+    </div>
+    <div class="slide-tag"><b>05</b> / 10</div>
+</section>
+
+<!-- ============ SLIDE 6 — SPECS ============ -->
+<section class="slide" data-title="Specs">
+    <div class="slide-content">
+        <div class="eyebrow reveal">Specs &mdash; SKU 1000A</div>
+        <h2 class="lead-head reveal r-d1">Built to the <em>1995 patent.</em></h2>
+        <p class="reveal r-d2">Same patented build for 30 years: woven fiberglass, aluminized mylar exterior, K90 Kevlar stitching, zero asbestos.</p>
+        <div class="spec-grid">
+            <div class="reveal r-d2"><div class="sl">SKU</div><div class="sv">1000A</div></div>
+            <div class="reveal r-d2"><div class="sl">Size</div><div class="sv">6&Prime; &times; 7&Prime;</div></div>
+            <div class="reveal r-d3"><div class="sl">Heat rating</div><div class="sv">1200&deg;F cont.</div></div>
+            <div class="reveal r-d3"><div class="sl">Construction</div><div class="sv">Reversible</div></div>
+            <div class="reveal r-d4"><div class="sl">Exterior</div><div class="sv">Fiberglass + mylar</div></div>
+            <div class="reveal r-d4"><div class="sl">Insulation</div><div class="sv">&frac12;&Prime; glass mat</div></div>
+            <div class="reveal r-d5"><div class="sl">Stitching</div><div class="sv">K90 Kevlar</div></div>
+            <div class="reveal r-d5"><div class="sl">Safety</div><div class="sv">Asbestos-free</div></div>
+        </div>
+        <p class="reveal r-d5" style="margin-top:clamp(0.7rem,1.8vh,1.3rem); font-size:var(--small-size);">A <b style="color:var(--text-primary)">Heavy Duty version (1000AHD)</b> with a silica-mat core rated to 1800&deg;F internal is available for high-heat work.</p>
+    </div>
+    <div class="slide-tag"><b>06</b> / 10</div>
+</section>
+
+<!-- ============ SLIDE 7 — FULL RANGE ============ -->
+<section class="slide" data-title="The full range">
+    <div class="slide-content">
+        <div class="eyebrow reveal">The full Griffin range</div>
+        <h2 class="lead-head reveal r-d1">Hand, arm, blanket, <em>kneeling, TIG.</em></h2>
+        <p class="reveal r-d2" style="font-size:var(--small-size);">The Super Hand Cooler is our stocked SKU. The rest ship from US inventory through us &mdash; same CAD pricing, Montreal pickup or delivery.</p>
+        <table class="range-table reveal r-d3">
+            <thead><tr><th>Product</th><th>SKU</th><th>Size</th><th>Heat rating</th></tr></thead>
+            <tbody>
+                <tr class="lead"><td class="nm">Super Hand Cooler</td><td class="sku">1000A</td><td>6&Prime; &times; 7&Prime;</td><td>1200&deg;F</td></tr>
+                <tr><td class="nm">Super Hand Cooler — Heavy Duty</td><td class="sku">1000AHD</td><td>7&Prime; &times; 6&Prime;</td><td>1800&deg;F internal</td></tr>
+                <tr><td class="nm">Super Arm Cooler</td><td class="sku">2000A</td><td>13&frac12;&Prime; &times; 6&Prime;</td><td>1200&deg;F</td></tr>
+                <tr><td class="nm">Super Arm Cooler — Heavy Duty</td><td class="sku">2000AHD</td><td>13&frac12;&Prime; &times; 6&Prime;</td><td>1800&deg;F internal</td></tr>
+                <tr><td class="nm">Cool Blanket</td><td class="sku">3000A</td><td>35&Prime; &times; 32&Prime;</td><td>1200&deg;F</td></tr>
+                <tr><td class="nm">Griffin TIG Finger Shield</td><td class="sku">4000A</td><td>6&Prime;L &times; 4&Prime;W</td><td>1200&deg;F</td></tr>
+                <tr><td class="nm">Welder's Kneeling Mat</td><td class="sku">5000A</td><td>24&Prime; &times; 24&Prime; &times; 4&Prime;</td><td>1200&deg;F</td></tr>
+                <tr><td class="nm">AMI-GUARD Fire Quilt</td><td class="sku">6000A</td><td>4&times;4 or 4&times;8 ft</td><td>FM approved</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="slide-tag"><b>07</b> / 10</div>
+</section>
+
+<!-- ============ SLIDE 8 — PACKAGING TIERS ============ -->
+<section class="slide" data-title="How you stock it">
+    <div class="slide-content">
+        <div class="eyebrow reveal">How you stock it</div>
+        <h2 class="lead-head reveal r-d1">From single unit to <em>counter display.</em></h2>
+        <p class="reveal r-d2">Pick the format that fits your shelf. The 12-unit counter display is the proven move for welding-supply and fab-shop counters &mdash; it merchandises itself next to the gloves.</p>
+        <div class="tier-grid">
+            <div class="tier reveal r-d2"><div class="qty">1</div><div class="nm">Single unit</div><div class="d">Try-it / replacement</div></div>
+            <div class="tier reveal r-d3"><div class="qty">3</div><div class="nm">3-pack</div><div class="d">Crew / small shop</div></div>
+            <div class="tier reveal r-d4"><div class="qty">10</div><div class="nm">Shop bundle</div><div class="d">Stock the bench</div></div>
+            <div class="tier feature reveal r-d5"><div class="qty">12</div><div class="nm">Counter display</div><div class="d">Dealer starter pack</div></div>
+        </div>
+        <p class="reveal r-d5" style="margin-top:clamp(0.7rem,1.8vh,1.3rem); font-size:var(--small-size);">Dealer pricing on request. We confirm CAD pricing, lead time and bulk tiers within 24h.</p>
+    </div>
+    <div class="slide-tag"><b>08</b> / 10</div>
+</section>
+
+<!-- ============ SLIDE 9 — WHY MP ============ -->
+<section class="slide" data-title="Why MP">
+    <div class="slide-content">
+        <div class="dist-split">
+            <div>
+                <div class="eyebrow reveal">Your local supply line</div>
+                <h2 class="reveal r-d1" style="margin:0.4em 0;">Stocked in Montreal. <em>CAD pricing. 24h quotes.</em></h2>
+                <ul class="dist-list">
+                    <li class="reveal r-d2"><span><b>Same-day available</b> in Greater Montreal &mdash; pickup or delivery.</span></li>
+                    <li class="reveal r-d3"><span><b>CAD pricing, no cross-border friction</b> &mdash; no brokerage surprises, no USD exposure.</span></li>
+                    <li class="reveal r-d4"><span><b>Quote within 24h</b> on volume, lead time and bulk tiers.</span></li>
+                    <li class="reveal r-d5"><span><b>We source the full Griffin range</b> &mdash; send a SKU and qty, we come back same-day.</span></li>
+                </ul>
+            </div>
+            <img class="reveal r-d2" src="assets/mp-shop-iso.png" alt="MP Cutting Tools distribution — warehouse, bench and delivery van">
+        </div>
+    </div>
+    <div class="slide-tag"><b>09</b> / 10</div>
+</section>
+
+<!-- ============ SLIDE 10 — THE ASK ============ -->
+<section class="slide ask" data-title="Become a dealer">
+    <div class="hazard-bar top"></div>
+    <div class="slide-content">
+        <div class="eyebrow reveal">The ask</div>
+        <h1 class="reveal r-d1" style="max-width:18ch;">Carry Griffin on your <em>counter.</em></h1>
+        <p class="reveal r-d2" style="font-size:clamp(0.9rem,1.7vw,1.25rem);">Start with a 12-unit counter display. We'll confirm dealer pricing within 24h and keep you stocked from Montreal.</p>
+        <div class="contact-card reveal r-d3">
+            <div class="ci"><div class="l">Call</div><div class="v"><a href="tel:+15143667000">(514) 366-7000</a></div></div>
+            <div class="ci"><div class="l">Email</div><div class="v"><a href="mailto:alex@mpcuttingtools.ca">alex@mpcuttingtools.ca</a></div></div>
+            <div class="ci"><div class="l">Online</div><div class="v"><a href="https://mptools.ca/dealers">mptools.ca/dealers</a></div></div>
+        </div>
+        <div class="ask-actions reveal r-d4">
+            <a class="btn btn-primary" href="https://mptools.ca/dealers">Request Dealer Pricing →</a>
+            <a class="btn btn-outline" href="https://mptools.ca/products/griffin-heat-shields">See the product page</a>
+        </div>
+    </div>
+    <div class="hazard-bar bottom"></div>
+    <div class="slide-tag"><b>10</b> / 10</div>
+</section>
+
+<script>
+/* ===========================================
+   SLIDE PRESENTATION CONTROLLER
+   Keyboard / wheel / touch nav, progress bar,
+   nav dots, and scroll-triggered reveals.
+   =========================================== */
+class SlidePresentation {
+    constructor() {
+        this.slides = Array.from(document.querySelectorAll('.slide'));
+        this.current = 0;
+        this.observer = null;
+        this.setupObserver();
+        this.setupNavDots();
+        this.setupKeyboard();
+        this.setupWheel();
+        this.setupTouch();
+        this.setupProgress();
+    }
+    setupObserver() {
+        this.observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting && e.intersectionRatio > 0.5) {
+                    e.target.classList.add('visible');
+                    this.current = this.slides.indexOf(e.target);
+                    this.syncDots();
+                }
+            });
+        }, { threshold: [0.5] });
+        this.slides.forEach(s => this.observer.observe(s));
+        this.slides[0].classList.add('visible');
+    }
+    setupNavDots() {
+        const nav = document.getElementById('navDots');
+        this.slides.forEach((s, i) => {
+            const b = document.createElement('button');
+            b.setAttribute('aria-label', s.dataset.title || ('Slide ' + (i+1)));
+            b.title = s.dataset.title || ('Slide ' + (i+1));
+            b.addEventListener('click', () => this.go(i));
+            nav.appendChild(b);
+        });
+        this.dots = Array.from(nav.children);
+        this.syncDots();
+    }
+    syncDots() { this.dots && this.dots.forEach((d, i) => d.classList.toggle('active', i === this.current)); }
+    go(i) {
+        i = Math.max(0, Math.min(this.slides.length - 1, i));
+        this.slides[i].scrollIntoView({ behavior: 'smooth' });
+    }
+    setupKeyboard() {
+        document.addEventListener('keydown', (e) => {
+            if (['ArrowDown','ArrowRight','PageDown',' '].includes(e.key)) { e.preventDefault(); this.go(this.current + 1); }
+            else if (['ArrowUp','ArrowLeft','PageUp'].includes(e.key)) { e.preventDefault(); this.go(this.current - 1); }
+            else if (e.key === 'Home') { this.go(0); }
+            else if (e.key === 'End') { this.go(this.slides.length - 1); }
+        });
+    }
+    setupWheel() {
+        let lock = false;
+        window.addEventListener('wheel', (e) => {
+            if (lock || Math.abs(e.deltaY) < 24) return;
+            lock = true;
+            this.go(this.current + (e.deltaY > 0 ? 1 : -1));
+            setTimeout(() => lock = false, 750);
+        }, { passive: true });
+    }
+    setupTouch() {
+        let y0 = null;
+        window.addEventListener('touchstart', e => y0 = e.touches[0].clientY, { passive: true });
+        window.addEventListener('touchend', e => {
+            if (y0 === null) return;
+            const dy = y0 - e.changedTouches[0].clientY;
+            if (Math.abs(dy) > 50) this.go(this.current + (dy > 0 ? 1 : -1));
+            y0 = null;
+        }, { passive: true });
+    }
+    setupProgress() {
+        const bar = document.getElementById('progressBar');
+        const update = () => {
+            const max = document.body.scrollHeight - window.innerHeight;
+            bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+        };
+        window.addEventListener('scroll', update, { passive: true });
+        update();
+    }
+}
+new SlidePresentation();
+</script>
+</body>
+</html>
